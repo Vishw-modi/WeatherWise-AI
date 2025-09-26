@@ -47,7 +47,7 @@ const GetPollen = () => {
   async function getdata() {
     setPrecautionLoading(true);
     try {
-      const data = await axios.post(`${url}}/api/gemini`, {
+      const data = await axios.post(`${url}/api/gemini`, {
         grass_Pollen: pollenData.data[0].Count.grass_pollen,
         tree_ollen: pollenData.data[0].Count.tree_pollen,
         weed_Pollen: pollenData.data[0].Count.weed_pollen,
