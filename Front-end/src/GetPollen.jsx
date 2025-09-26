@@ -42,11 +42,12 @@ const GetPollen = () => {
   const [searchHistory, setSearchHistory] = useState([]);
   const [aqiData, setAqiData] = useState("");
   const [weatherData, setWeatherData] = useState("");
+  const url = "https://weatherwise-ai.onrender.com";
 
   async function getdata() {
     setPrecautionLoading(true);
     try {
-      const data = await axios.post("http://localhost:5000/api/gemini", {
+      const data = await axios.post(`${url}}/api/gemini`, {
         grass_Pollen: pollenData.data[0].Count.grass_pollen,
         tree_ollen: pollenData.data[0].Count.tree_pollen,
         weed_Pollen: pollenData.data[0].Count.weed_pollen,
@@ -64,9 +65,7 @@ const GetPollen = () => {
   const fetchPollenData = async () => {
     setLoading(true);
     try {
-      const response = await axios.get(
-        `http://localhost:5000/api/pollen?city=${place}`
-      );
+      const response = await axios.get(`${url}/api/pollen?city=${place}`);
       setPollenData(response.data);
       setError(null);
       if (place && !searchHistory.includes(place)) {
@@ -86,9 +85,7 @@ const GetPollen = () => {
   const fetchWeather = async () => {
     setLoading(true);
     try {
-      const response = await axios.get(
-        `http://localhost:5000/api/weather?city=${place}`
-      );
+      const response = await axios.get(`${url}/api/weather?city=${place}`);
       setWeatherData(response.data);
 
       setError(null);
@@ -103,9 +100,7 @@ const GetPollen = () => {
   const fetchAqiData = async () => {
     setLoading(true);
     try {
-      const response = await axios.get(
-        `http://localhost:5000/api/aqi?city=${place}`
-      );
+      const response = await axios.get(`${url}/api/aqi?city=${place}`);
       setAqiData(response.data);
       setError(null);
     } catch (error) {
@@ -317,34 +312,34 @@ const GetPollen = () => {
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
       <div className="container mx-auto px-4 py-8 max-w-6xl">
         {/* Hero Section */}
-        <div className="text-center mb-12">
-          <h1 className="text-xl md:text-5xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent mb-4">
-            Air Quality & Pollen Monitor
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Get real-time environmental health insights powered by AI analysis
-          </p>
-        </div>
+        <Card className="mb-8 shadow-lg border-0 bg-card/50 backdrop-blur-sm max-w-xl mx-auto">
+          <div className="text-center mb-6">
+            <h1 className="text-2xl md:text-2xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent mb-3">
+              Air Quality & Pollen Monitor
+            </h1>
+            <p className="text-base text-muted-foreground max-w-xl mx-auto leading-relaxed">
+              Get real-time environmental health insights powered by AI analysis
+            </p>
+          </div>
 
-        <Card className="mb-8 shadow-lg border-0 bg-card/50 backdrop-blur-sm">
-          <CardHeader className="text-center pb-6">
-            <CardTitle className="text-xl font-semibold">
+          <CardHeader className="text-center pb-3">
+            <CardTitle className="text-base font-semibold">
               {place
                 ? `Environmental Data for ${place}`
                 : "Enter Your Location"}
             </CardTitle>
-            <CardDescription className="text-base">
+            <CardDescription className="text-sm">
               Discover detailed air quality, pollen levels, and personalized
               health recommendations
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-6">
-            <form onSubmit={handleSearch} className="space-y-6">
-              <div className="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-md mx-auto">
+          <CardContent className="space-y-3">
+            <form onSubmit={handleSearch} className="space-y-3">
+              <div className="flex flex-col sm:flex-row justify-center items-center gap-2 max-w-sm mx-auto">
                 <Input
                   type="text"
                   required
-                  className="w-full h-12 text-lg border-2 focus:border-primary/50 transition-colors"
+                  className="w-full h-9 text-sm border-2 focus:border-primary/50 transition-colors"
                   placeholder="Enter city name..."
                   value={place}
                   onChange={(e) => setPlace(e.target.value)}
@@ -352,16 +347,16 @@ const GetPollen = () => {
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="h-12 px-8 text-lg font-medium"
+                  className="h-9 px-4 text-sm font-medium whitespace-nowrap"
                 >
                   {loading ? "Analyzing..." : "Analyze"}
                 </Button>
               </div>
 
               {searchHistory.length > 0 && (
-                <div className="flex flex-wrap gap-2 justify-center items-center pt-4 border-t">
-                  <span className="text-sm text-muted-foreground font-medium">
-                    Recent searches:
+                <div className="flex flex-wrap gap-1 justify-center items-center pt-2 border-t">
+                  <span className="text-xs text-muted-foreground font-medium">
+                    Recent:
                   </span>
                   {searchHistory.map((location, index) => (
                     <Button
@@ -369,7 +364,7 @@ const GetPollen = () => {
                       variant="outline"
                       size="sm"
                       onClick={() => handleHistoryClick(location)}
-                      className="text-xs hover:bg-primary/10 transition-colors"
+                      className="text-xs hover:bg-primary/10 transition-colors h-6 px-2"
                     >
                       {location}
                     </Button>
